@@ -66,6 +66,10 @@ If `kicad-cli` is not on `PATH`, on macOS it lives at
 
 Load a reference when the task reaches it, not before.
 
+This skill covers the files and the tools. For what a good layout looks like
+(return paths, stackup, decoupling, power stages, high-speed, RF), load the
+`pcb` skill as well, for any layout design or review.
+
 ## Scripts
 
 All scripts take the project directory as their first argument and default to the

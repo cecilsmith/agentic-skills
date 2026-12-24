@@ -15,9 +15,27 @@ Many of these are bits and pieces (in part or whole) of skills that others have 
 | Skill                              | What it covers                                                                                               |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | [`kicad`](skills/kicad/SKILL.md)   | KiCad file formats, symbol/footprint libraries, `kicad-cli`, schematic and layout review, fabrication output |
+| [`pcb`](skills/pcb/SKILL.md) | PCB layout in any tool: placement, stackup, decoupling, grounding, review. Routes to the sub-skills below |
 | [`technical-writing`](skills/technical-writing/SKILL.md) | Write technical text following best practices. Used for writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages |
 | [`unslop`](skills/unslop/SKILL.md) | Edit text to remove AI patterns and add human voice.                                                         |
-| [`typesafe-ai`](skills/typesafe-ai/SKILL.md) | Add support for building with TypeSafe-AI's Jev agent | 
+
+### The `pcb` tree
+
+`pcb` covers what every board needs. When a task reaches a specialist topic, it
+tells the agent to load the matching sub-skill. You can also call one directly.
+
+| Skill | What it covers |
+| --- | --- |
+| [`pcb-power`](skills/pcb/pcb-power/SKILL.md) | Switching regulators, half-bridges, motor drivers, gate drive, GaN |
+| [`pcb-high-speed`](skills/pcb/pcb-high-speed/SKILL.md) | Differential pairs, USB, Ethernet, PCIe, CAN and other interfaces, DDR |
+| [`pcb-analog`](skills/pcb/pcb-analog/SKILL.md) | Op-amps, ADCs, references, sensors, low leakage, audio |
+| [`pcb-rf`](skills/pcb/pcb-rf/SKILL.md) | Antennas, 50 Ω feeds, matching, radio modules, GNSS, millimetre wave |
+| [`pcb-emc`](skills/pcb/pcb-emc/SKILL.md) | Emissions, ESD, surge, filters, debugging a failed test |
+| [`pcb-high-voltage`](skills/pcb/pcb-high-voltage/SKILL.md) | Creepage, clearance, isolation barriers, mains inputs |
+| [`pcb-thermal`](skills/pcb/pcb-thermal/SKILL.md) | Copper area, thermal vias, trace and via current |
+| [`pcb-flex`](skills/pcb/pcb-flex/SKILL.md) | Flex and rigid-flex, bend radius, stiffeners, ZIF tails |
+| [`pcb-bga`](skills/pcb/pcb-bga/SKILL.md) | Fanout, via-in-pad, microvias, HDI |
+| [`pcb-manufacturing`](skills/pcb/pcb-manufacturing/SKILL.md) | Fab limits, footprints, assembly, panels, test, order files |
 
 ## Install
 
@@ -48,6 +66,7 @@ Skills standard. It never replaces a directory it did not create.
 ```bash
 ./scripts/install.sh --dry-run       # show what would happen
 ./scripts/install.sh kicad           # one skill only
+./scripts/install.sh pcb             # a skill and its sub-skills
 ./scripts/install.sh --list          # show current link state
 ./scripts/install.sh --target DIR    # link somewhere else as well
 ./scripts/install.sh --uninstall     # remove this repo's links
@@ -67,17 +86,25 @@ agentic-skills/
 │   └── <skill_name>/
 │       ├── SKILL.md        # router: when to use, rules, pointers
 │       ├── references/     # detail, loaded only when the task reaches it
-│       └── scripts/        # executable tooling
+│       ├── scripts/        # executable tooling
+│       └── <skill_name>-<topic>/   # optional sub-skill, same structure
 ├── template/SKILL.md
 └── scripts/
     └── install.sh
 ```
 
-`skills/` is flat and provider-independent on purpose:
+`skills/` is provider-independent, and flat apart from sub-skills, on purpose:
 
 - **Flat.** Discovery is `<skills-root>/<name>/SKILL.md`. Grouping skills into
   category directories changes how they are found and makes the category part of
   the skill's identity. Taxonomy belongs in the table above, not in the tree.
+- **Sub-skills are the exception.** A skill too broad for one router can hold
+  sub-skills one level down, as `pcb` does. The parent must be a working skill,
+  not a bare category folder, and it must say when to load each child. Name the
+  child `<parent>-<topic>`: names allow hyphens but not slashes, so
+  `skills/pcb/pcb-rf` is called as `/pcb-rf`. Agents do not search inside a
+  skill's folder, so list each child in `.claude-plugin/plugin.json`. The
+  installer links them for you.
 - **Provider-independent.** No `SKILL.md` says "when using Claude, do X." If an
   agent ever needs different handling, that goes in an adapter beside the skill,
   never inside it.
