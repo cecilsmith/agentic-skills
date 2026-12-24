@@ -5,7 +5,7 @@
 #
 # Usage:
 #   scripts/install.sh                    link all skills into all detected agents
-#   scripts/install.sh kicad ardupilot    link only these skills
+#   scripts/install.sh kicad pcb          link only these skills (and any nested in them)
 #   scripts/install.sh --dry-run          show what would happen
 #   scripts/install.sh --uninstall        remove links this repo created
 #   scripts/install.sh --target DIR       add a skills directory (repeatable)
@@ -38,10 +38,15 @@ done
 
 # --- discover skills ------------------------------------------------------
 
+# A skill may hold sub-skills: skills/pcb/pcb-rf/SKILL.md. Agents only look one
+# level deep, so each one gets its own link. SKILLS holds paths relative to
+# skills/; the link is named after the last segment.
+
 declare -a SKILLS=()
-for dir in "$SKILLS_DIR"/*/; do
-  [ -f "$dir/SKILL.md" ] || continue
-  SKILLS+=("$(basename "$dir")")
+for file in "$SKILLS_DIR"/*/SKILL.md "$SKILLS_DIR"/*/*/SKILL.md; do
+  [ -f "$file" ] || continue
+  dir="$(dirname "$file")"
+  SKILLS+=("${dir#"$SKILLS_DIR"/}")
 done
 if [ ${#SKILLS[@]} -eq 0 ]; then
   echo "error: no skills found in $SKILLS_DIR" >&2
@@ -53,9 +58,11 @@ if [ ${#WANTED[@]} -gt 0 ]; then
   for want in "${WANTED[@]}"; do
     found=0
     for have in "${SKILLS[@]}"; do
-      [ "$want" = "$have" ] && { SELECTED+=("$want"); found=1; break; }
+      case "$have" in
+        "$want"|"$want"/*|*/"$want") SELECTED+=("$have"); found=1 ;;
+      esac
     done
-    [ "$found" -eq 1 ] || { echo "error: no such skill '$want'. Available: ${SKILLS[*]}" >&2; exit 2; }
+    [ "$found" -eq 1 ] || { echo "error: no such skill '$want'. Available: ${SKILLS[*]##*/}" >&2; exit 2; }
   done
   SKILLS=("${SELECTED[@]}")
 fi
@@ -105,7 +112,7 @@ if [ "$LIST_ONLY" -eq 1 ]; then
   echo "Links"
   for target in "${TARGETS[@]}"; do
     for skill in "${SKILLS[@]}"; do
-      link="$target/$skill"
+      link="$target/${skill##*/}"
       if [ -L "$link" ] && [ "$(readlink "$link")" = "$SKILLS_DIR/$skill" ]; then
         printf '  ok       %s\n' "$link"
       elif [ -L "$link" ]; then
@@ -134,7 +141,7 @@ for target in "${TARGETS[@]}"; do
     [ -d "$target" ] || run mkdir -p "$target"
   fi
   for skill in "${SKILLS[@]}"; do
-    link="$target/$skill"
+    link="$target/${skill##*/}"
     src="$SKILLS_DIR/$skill"
 
     if [ "$UNINSTALL" -eq 1 ]; then
