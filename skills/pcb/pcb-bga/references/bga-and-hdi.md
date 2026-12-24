@@ -72,6 +72,12 @@ One trace between vias gives about 1 row per inner layer in addition to the oute
 
 Quick method: count **signal balls only**, and assign each row to a layer in a spreadsheet or colour map before starting.
 
+**FPGAs and large processors**
+- Assign FPGA I/O **after placement**, together with the layout, so buses leave without crossing.
+- Respect bank voltages. Keep one interface in one bank group, and point transceiver banks towards their connectors.
+- Design the PDN by simulation or the vendor's spreadsheet, with remote sensing on the core rail.
+- Plan the work in this order: escape, DDR, power, then the rest. See the `pcb-high-speed` skill.
+
 ## 5. Via-in-pad
 
 - **Open via in a BGA pad**: solder drains, leading to opens or voids. Not allowed.

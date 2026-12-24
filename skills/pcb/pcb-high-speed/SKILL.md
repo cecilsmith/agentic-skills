@@ -42,7 +42,7 @@ loaded yet and the task goes beyond one narrow question, load it too.
 | Limits and pin-level rules for one named interface | `references/interfaces.md` |
 | DDR3, DDR4, LPDDR, SDRAM, or HyperBus | `references/ddr.md` |
 
-References end with a checklist where one applies. Use it for reviews.
+`signal-integrity.md` and `ddr.md` end with checklists for reviews.
 
 ## Load as well
 
@@ -52,5 +52,3 @@ References end with a checklist where one applies. Use it for reviews.
 | The controller or memory is a BGA | `pcb-bga` |
 | The interface leaves the board through a connector | `pcb-emc` |
 | A bus must cross an isolation barrier | `pcb-high-voltage` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-high-speed`.

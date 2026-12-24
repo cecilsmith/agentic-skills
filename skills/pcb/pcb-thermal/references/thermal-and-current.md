@@ -6,7 +6,7 @@
 > - Rule of thumb: ~**15 cm² of board (both sides copper) per watt** for a 40 °C rise in still air.
 > - Thermal pad vias: 0.3 mm holes at ~1.0-1.2 mm pitch, connected solidly to inner and bottom ground.
 > - Size high-current copper by **voltage drop and power loss** first, then by temperature rise.
-> - 1 A needs ~0.3 mm on an outer layer or ~0.8 mm on an inner layer (1 oz, 10 °C, IPC-2221).
+> - For width, use **IPC-2152** when you have its charts or a calculator built on it. The IPC-2221 table here is a conservative fallback: 1 A needs ~0.3 mm outer or ~0.8 mm inner (1 oz, 10 °C).
 
 ## 1. The thermal path
 
@@ -93,6 +93,8 @@ $$
 
 ## 7. Trace width for current
 
+**Which standard.** IPC-2152 is the modern, measured standard: use it when you have its charts or a calculator built on it. IPC-2221A, tabulated below, is older and conservative, so it is a safe fallback when IPC-2152 data is not at hand.
+
 IPC-2221A: $I = k\,\Delta T^{0.44}A^{0.725}$, $A$ in mil², $k = 0.048$ outer, 0.024 inner. Computed widths in mm, 1 oz copper:
 
 | Current | Outer, 10 °C | Outer, 20 °C | Inner, 10 °C | Inner, 20 °C |
@@ -107,7 +109,7 @@ IPC-2221A: $I = k\,\Delta T^{0.44}A^{0.725}$, $A$ in mil², $k = 0.048$ outer, 0
 
 For 2 oz, halve the width. Inner layers are often ½ oz: then double it.
 
-- **IPC-2152** is the modern, measured standard. It shows inner traces do about as well as outer ones, and that a nearby plane helps greatly. In a published 5 A, 10 °C example the required cross-section was ~390 mil² by IPC-2221, ~225 by IPC-2152, and ~86 with an adjacent plane. So IPC-2221 is **conservative** for inner layers near planes.
+- **IPC-2152** shows inner traces do about as well as outer ones, and that a nearby plane helps greatly. In a published 5 A, 10 °C example the required cross-section was ~390 mil² by IPC-2221, ~225 by IPC-2152, and ~86 with an adjacent plane. So IPC-2221 is **conservative** for inner layers near planes.
 - Practical rule: **1 mm per amp** (1 oz), 0.7 mm per amp (2 oz) (ROHM). TI AN-1149 uses ≥15 mil (0.38 mm) per amp as a minimum.
 - **Voltage drop usually decides first.** 5 A in a 2.8 mm × 50 mm trace: 18 squares × 0.5 mΩ = 9 mΩ, 45 mV, 0.22 W.
 

@@ -51,22 +51,24 @@ Consequences worth stating up front:
 
 ## Common DFM constraints
 
-Standard, low-cost process (most fabs, no upcharge):
+A safe set that any low-cost fab builds without upcharge. It matches the
+`pcb-manufacturing` skill, which also compares per-fab limits:
 
-| Constraint | Typical limit |
+| Constraint | Safe value |
 | --- | --- |
 | Min trace / space | 0.15 mm (6 mil) |
 | Min via drill | 0.3 mm, 0.6 mm pad |
-| Min annular ring | 0.13 mm |
+| Min annular ring | 0.15 mm |
 | Min hole-to-copper | 0.25 mm |
-| Copper to board edge | 0.3 mm |
+| Copper to board edge | 0.5 mm |
 | Min silkscreen width / height | 0.15 mm / 1.0 mm |
 | Solder-mask sliver | 0.1 mm |
 | Min slot width | 1.0 mm |
 
-Below these you are in the fab's advanced process: higher price, longer lead time,
-lower yield. Encode the limits as netclass and board constraints in `.kicad_pro`
-so DRC enforces them, rather than relying on review to catch a violation.
+Most fabs go somewhat tighter at standard price; far below these you reach the
+advanced process: higher price, longer lead time, lower yield. Encode the limits
+as netclass and board constraints in `.kicad_pro` so DRC enforces them, rather
+than relying on review to catch a violation.
 
 Via-in-pad requires filling and capping — call it out explicitly; an unfilled
 via in a pad wicks solder off the joint.

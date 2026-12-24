@@ -35,11 +35,7 @@ loaded yet and the task goes beyond one narrow question, load it too.
 
 ## Where to look
 
-| Task | Read |
-| --- | --- |
-| Any temperature, copper area, thermal via, trace current, or heavy-copper question | `references/thermal-and-current.md` |
-
-The reference ends with a checklist where one applies. Use it for reviews.
+For any temperature, copper area, thermal via, trace current, or heavy-copper question, read `references/thermal-and-current.md`. It ends with a checklist for reviews.
 
 ## Load as well
 
@@ -47,5 +43,3 @@ The reference ends with a checklist where one applies. Use it for reviews.
 | --- | --- |
 | The heat comes from a converter or motor stage | `pcb-power` |
 | Stencil windows or filled vias need specifying | `pcb-manufacturing` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-thermal`.

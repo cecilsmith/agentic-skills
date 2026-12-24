@@ -37,11 +37,7 @@ For KiCad file edits, DRC, and gerber export, use the `kicad` skill.
 
 ## Where to look
 
-| Task | Read |
-| --- | --- |
-| Any fabrication, footprint, assembly, panel, test, or release question | `references/manufacturing.md` |
-
-The reference ends with a checklist where one applies. Use it for reviews.
+For any fabrication, footprint, assembly, panel, test, or release question, read `references/manufacturing.md`. It ends with a checklist for reviews.
 
 ## Load as well
 
@@ -50,5 +46,3 @@ The reference ends with a checklist where one applies. Use it for reviews.
 | Impedance or stackup notes are needed | `pcb` |
 | The board has a BGA or filled vias | `pcb-bga` |
 | The board is flexible | `pcb-flex` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-manufacturing`.

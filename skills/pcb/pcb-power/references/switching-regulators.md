@@ -151,7 +151,24 @@ So spend effort on the input capacitor and the ground plane, not on corner shape
 - **Multiphase**: repeat an identical layout for each phase. Match current-sense routing. Give each phase its own input ceramics. Place phases around the load to share spreading resistance.
 - **Synchronised converters** should not share input-loop copper.
 
-## 14. Checklist
+## 14. Symptoms and likely layout causes
+
+Measure before changing anything: use a probe with a spring ground tip at the part. A long ground lead adds ringing that is not there.
+
+| Symptom | Likely layout cause | First things to try |
+|---|---|---|
+| Switch node overshoots or rings at tens to hundreds of MHz | Hot-loop inductance: input capacitor (buck) or output capacitor (boost) too far from the switches, or vias in the loop | Small ceramic at the pins on the same layer; RC snubber at the low-side switch; boot resistor to slow the edge |
+| Output jitters, duty cycle unstable, or oscillates | FB node long or beside SW or the inductor; divider ground shared with power current. Also check compensation, which is not layout | Divider at the IC; sense after the output capacitor; return the divider to quiet AGND |
+| Resets or brown-outs on a load step or at plug-in | Input filter rings with the converter's negative input impedance; long input cable with only low-ESR ceramics | Damp with a bulk capacitor that has some ESR, or an RC branch |
+| Low-side FET fails, or both FETs conduct | Miller turn-on: long low-side gate loop, high turn-off resistance | Shorten the gate loop; route gate with its source return; lower turn-off resistance |
+| High-side driver latches up or resets | Switch node swings below ground (VS undershoot) through low-side loop inductance | Tighten the low-side loop; take VS from the high-side source; add the small VS resistor the datasheet suggests |
+| IC or FET runs hot at modest load | Thermal pad starved of vias or copper; slow edges from a weak or long gate drive | Via array under the pad, unbroken copper on the far side; see the `pcb-thermal` skill |
+| Current limit trips early, or current reading is wrong | Shunt sensed from the current path, not by a Kelvin pair | Kelvin sense from the inner pad edges; see `references/special-circuits.md` in the `pcb` skill |
+| Fails radiated or conducted emissions | Hot loop, switch-node area, missing input filter | Load the `pcb-emc` skill; section 11 above ranks the fixes |
+
+Half-bridge and motor-drive versions of these causes are in `references/motor-drives-and-gan.md`.
+
+## 15. Checklist
 
 - [ ] Hot loop identified and drawn
 - [ ] Hot-loop capacitor on the same layer as the switches, no vias in the path

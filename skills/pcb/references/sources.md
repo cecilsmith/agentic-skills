@@ -1,4 +1,4 @@
-# Glossary and Sources
+# Sources and Confidence
 
 ## 1. How reliable is each number
 
@@ -7,7 +7,7 @@
 | From a document read for this skill | A document code or company is named (SPRAAR7J, ROHM, EPC...) | Good for the parts it covers. Check your own chip's guide |
 | Calculated | "Computed", tables in `fundamentals.md`, `stackup.md`, and the `pcb-thermal` skill | Formula accuracy: ±10% for impedance, conservative for current |
 | General engineering practice | No source named | Widely used, sensible starting point. Not checked against a document here |
-| From a search summary only | Listed in section 5 as "summary" | Lower. Open the original before relying on it |
+| From a search summary only | Listed in section 4 as "summary" | Lower. Open the original before relying on it |
 
 > **Priority**
 >
@@ -35,60 +35,14 @@
 
 These points matter, and none was checked in the original document. Say so when you use one:
 
-- **IPC-2221 spacing table** (the `pcb-high-voltage` skill): third-party transcription. Two component-lead columns (A6, A7) looked swapped and are left out.
+- **IPC-2221 spacing table** (the `pcb-high-voltage` skill): third-party transcription. Two component-lead columns (A6, A7) looked swapped, and the coated-external column (B4) disagreed with another reproduction, so all three are left out.
 - **Mains creepage and clearance**: 2.5/5.0 mm at 250 V RMS comes from a vendor memo, not from the IEC tables.
 - **Bob Smith termination** values for Ethernet: general practice.
 - **IPC-2152** comparison: from a podcast transcript with worked examples.
 - **USB4, DDR5, GDDR, touch and BMS** details: general practice or summaries, not full design guides.
-- **Several manufacturer documents could not be opened** (Analog Devices AN-136, MT-031, MT-101; Micron TN-40-40; Silicon Labs and Nordic antenna notes). They are listed as further reading, not as sources.
+- **Several manufacturer documents could not be opened** (Analog Devices AN-136, MT-031, MT-101; Micron TN-40-40; Silicon Labs and Nordic antenna notes). They are not used as sources.
 
-## 4. Glossary
-
-| Term | Meaning |
-|---|---|
-| **AGND / DGND / PGND** | Analog, digital, power ground: names of pins or regions |
-| **Annular ring** | Copper remaining around a drilled hole |
-| **Anti-pad** | Clearance hole in a plane around a via |
-| **Back-drilling** | Drilling out the unused part of a via barrel |
-| **Balun** | Converts between balanced and unbalanced signals |
-| **CAF** | Conductive anodic filament: copper growth along glass fibres |
-| **Castellation** | Half plated hole at the board edge |
-| **Clearance / creepage** | Distance through air / along a surface |
-| **Common mode** | The part of a signal equal on both conductors |
-| **Coverlay** | Protective polyimide film on flex |
-| **CPWG** | Coplanar waveguide with ground beneath |
-| **Crosstalk (NEXT/FEXT)** | Coupling between traces, at the near or far end |
-| **CTI** | Comparative tracking index: resistance to surface tracking |
-| **Decoupling** | Local supply of charge to an IC |
-| **$D_f$, $\varepsilon_r$ ($D_k$)** | Loss tangent; dielectric constant |
-| **Dogbone** | BGA pad joined to an adjacent via by a short trace |
-| **ENIG** | Electroless nickel, immersion gold finish |
-| **ESL / ESR** | Equivalent series inductance / resistance |
-| **Fiducial** | Copper mark for machine vision |
-| **Fly-by** | Daisy-chain topology for DDR address and clock |
-| **Guard ring** | Copper at a sensitive node's potential, surrounding it |
-| **HDI** | High-density interconnect: microvias, fine lines |
-| **Hot loop** | Path of switched, fast-edged current in a converter |
-| **Kelvin connection** | Separate sense connections that carry no load current |
-| **Microstrip / stripline** | Trace above one plane / between two planes |
-| **Microvia** | Laser-drilled via, usually spanning one layer |
-| **NSMD / SMD pads** | Non-solder-mask-defined / solder-mask-defined |
-| **ODT** | On-die termination |
-| **PDN** | Power distribution network |
-| **Prepreg / core** | Uncured bonding layer / cured laminate |
-| **RA / ED copper** | Rolled annealed / electrodeposited foil |
-| **Return current** | Current completing the loop back to its source |
-| **Skew** | Difference in arrival time |
-| **Stitching via** | Via joining ground copper on several layers |
-| **Stub** | Unterminated branch of a net |
-| **Switch node (SW)** | Node between a converter's switches and inductor |
-| **TDR** | Time-domain reflectometry: measures impedance along a line |
-| **Teardrop** | Widening of a trace where it joins a pad |
-| **Thermal relief** | Spoked connection of a pad to a plane |
-| **TVS** | Transient voltage suppressor |
-| **VIPPO** | Via in pad, plated over |
-
-## 5. Sources
+## 4. Sources
 
 **Read in full or in large part**
 
@@ -148,14 +102,3 @@ These points matter, and none was checked in the original document. Say so when 
 - TI: [bq20z40 battery gauge layout, SLUA534](https://ti.com/lit/pdf/slua534); RS-485 transceiver datasheets; touch checklist SLAU857A
 - Microchip: [touch sensor design guide](https://developerhelp.microchip.com/xwiki/bin/view/applications/touch-gesture/start-qtouch-capacitive-sensing-library/design-guides/surface-sensor-design-guide/), leakage-current page
 - Sierra Circuits (test point spacing, flex), Epec, NCAB, and JLCPCB (flex), Cadence (fiducials)
-
-## 6. Further reading
-
-General recommendations, not used as sources:
-
-- H. Johnson and M. Graham, *High-Speed Digital Design*
-- E. Bogatin, *Signal and Power Integrity - Simplified*
-- H. Ott, *Electromagnetic Compatibility Engineering*
-- L. Ritchey, *Right the First Time*
-- Standards: IPC-2221/2222 (design), IPC-2223 (flex), IPC-2152 (current), IPC-7351 (land patterns), IPC-6012/6013 (acceptance), IPC-A-610 (assembly), IEC 62368-1 (safety)
-- Analog Devices tutorials MT-031, MT-101 and AN-136

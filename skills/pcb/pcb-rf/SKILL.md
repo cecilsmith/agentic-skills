@@ -37,11 +37,7 @@ loaded yet and the task goes beyond one narrow question, load it too.
 
 ## Where to look
 
-| Task | Read |
-| --- | --- |
-| Any radio, antenna, matching, GNSS, shielding, or millimetre-wave layout | `references/rf-and-antennas.md` |
-
-The reference ends with a checklist where one applies. Use it for reviews.
+For any radio, antenna, matching, GNSS, shielding, or millimetre-wave layout, read `references/rf-and-antennas.md`. It ends with a checklist for reviews.
 
 ## Load as well
 
@@ -51,5 +47,3 @@ The reference ends with a checklist where one applies. Use it for reviews.
 | A DC/DC converter supplies the radio | `pcb-power` |
 | The board needs emissions certification | `pcb-emc` |
 | Impedance width or laminate is undecided | `pcb` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-rf`.

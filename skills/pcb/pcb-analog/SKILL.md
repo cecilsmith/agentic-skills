@@ -39,11 +39,7 @@ loaded yet and the task goes beyond one narrow question, load it too.
 
 ## Where to look
 
-| Task | Read |
-| --- | --- |
-| Any op-amp, converter, reference, sensor, low-leakage, microvolt, or audio layout | `references/analog.md` |
-
-The reference ends with a checklist where one applies. Use it for reviews.
+For any op-amp, converter, reference, sensor, low-leakage, microvolt, or audio layout, read `references/analog.md`. It ends with a checklist for reviews.
 
 ## Load as well
 
@@ -52,5 +48,3 @@ The reference ends with a checklist where one applies. Use it for reviews.
 | A current shunt or crystal is involved | `pcb` |
 | A switching converter feeds the analog rails, or the amplifier is class D | `pcb-power` |
 | Interference enters through a cable | `pcb-emc` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-analog`.

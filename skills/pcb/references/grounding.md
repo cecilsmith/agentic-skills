@@ -137,8 +137,13 @@ Details: the `pcb-power` skill.
 
 ## 12. Two-layer boards
 
-1. Dedicate the **bottom to ground**, and place as many parts and traces as possible on top.
+1. Dedicate the **bottom to ground**, and place as many parts and traces as possible on top. Treat every bottom trace as an exception.
 2. When a trace must use the bottom, make it a **short jumper**, and stitch ground on both sides of it.
-3. Fill top-side gaps with ground and stitch to the bottom, forming a **grid** (SZZA009).
-4. Put a **ground island under the MCU** and its crystal, extending ~6 mm (¼ inch) beyond, connected to the main ground at several points.
-5. Draw the return path of the fastest five nets by hand and check that none detours.
+3. Fill top-side gaps with ground and stitch to the bottom, forming a **grid** (SZZA009, the fallback when a plane is impossible). Check for isolated regions.
+4. Put the MCU near the centre and connectors around the edge. Give it a **ground island** that also covers its crystal, extending ~6 mm (¼ inch) beyond, connected to the main ground at several points.
+5. Run power as wide, tree-shaped traces on top, over the bottom ground.
+6. Put a capacitor at every supply pin on top, with a direct ground via.
+7. Switching converter: input-capacitor loop on top, unbroken ground beneath.
+8. USB: keep it short, with coplanar ground on both sides. See `references/stackup.md`.
+9. Draw the return path of the fastest five nets by hand and check that none detours.
+10. If more than ~15-20 bottom traces break the ground, change to four layers.

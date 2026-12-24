@@ -113,99 +113,15 @@ The same Kelvin idea applies to: remote voltage sensing, precision references, g
 - Stacked boards: align the connectors of both boards in one combined CAD project. Tolerances add; do not place two rigid connectors far apart without float.
 - Standoffs carry loads, not the connectors.
 
-## 9. Two-layer boards done well
+## 9. Special environments
 
-1. Bottom layer = ground. Treat every bottom trace as an exception.
-2. Put the MCU in the centre, connectors around the edge.
-3. Power as wide traces on top, tree-shaped, over ground.
-4. Capacitors at every pin on the top, with direct ground vias.
-5. Ground island under the MCU and crystal (SZZA009).
-6. Fill, stitch, and check for isolated regions.
-7. USB: short, coplanar ground on both sides.
-8. Switching converter: input capacitor loop on top, unbroken ground beneath.
-9. If you find more than ~15-20 bottom traces breaking the ground, change to four layers.
-
-## 10. Single-sided and home-made boards
-
-- Jumper wires for crossings; use 0 Ω 1206 resistors as bridges.
-- ≥0.3-0.4 mm traces and gaps. Pads ≥1.8-2 mm for through-hole parts.
-- Ground fill between traces, wide. Star the noisy returns.
-- Mirror the artwork correctly: print text as a check.
-- CNC milling: isolation width equals the tool's; no plated vias.
-
-## 11. Automotive
-
-- 12 V rail: reverse polarity, load dump (~35-40 V clamped, higher unclamped), cold crank (down to ~3-6 V), jump start 24 V.
-- AEC-Q parts, soft-termination ceramics, two capacitors in series on the battery line.
-- CISPR 25 emissions are far stricter than consumer limits: extra filter stages, shield footprints, spread spectrum.
-- Automotive Ethernet (100/1000BASE-T1): single pair of 100 Ω, common-mode choke, void **all** layers beneath the coupling parts, tight symmetry.
-- Thermal cycling −40 to 125 °C: high-$T_g$, small or leaded packages.
-
-## 12. Harsh, wet and outdoor
-
-- Conformal coating: keep-outs for connectors, test points, switches, and sensors. Plan it in the drawing.
-- Increase spacing: pollution degree 3.
-- Avoid DC bias between adjacent traces in humid areas (dendrites). Clean flux residue.
-- Potting: stress on ceramic parts, changes RF tuning, blocks convection.
-- Drain holes, vertical mounting, connectors facing down.
-- Immersion silver corrodes in sulphurous air. Use ENIG, and anti-sulphur resistors.
-
-## 13. High temperature
-
-- Polyimide or high-$T_g$ (≥170-180 °C) laminate above ~125 °C.
-- Solder with a higher melting point. Watch ceramic capacitance loss (X8R, C0G).
-- Copper-FR-4 adhesion declines: larger pads.
-- Copper resistance +39% at 100 °C above ambient. Resize the traces.
-
-## 14. Vibration and shock
-
-- More mounting points: push the first board resonance above the excitation.
-- Heavy parts near mounts, bonded with adhesive, leads formed.
-- Large BGAs and ceramics away from maximum curvature.
-- Latching connectors and strain-relieved cables.
-- Fillets or teardrops on all pads.
-
-## 15. Space, vacuum and radiation
-
-- No convection: conduction to the chassis via copper planes, wedge locks, and thermal straps.
-- Low-outgassing materials (ASTM E595). No pure tin (whiskers).
-- Corona at partial pressure: spacing or coating even at a few hundred volts.
-- Radiation: tolerant parts, latch-up protection with a current limiter per rail.
-- IPC class 3/A or ECSS rules.
-
-## 16. Medical
-
-- IEC 60601-1: patient and operator protection, 8 mm typical at mains, leakage current in µA.
-- Limit capacitance across isolation. Y capacitors are strictly limited.
-- Defibrillator-proof inputs: high-energy resistors, gas tubes, and spacing for kilovolts.
-- Biopotential inputs: guard, driven right leg, symmetrical inputs.
-
-## 17. Ultra-low power
-
-- Leakage in the nA range matters: no solder mask defects, clean board, large pull-up values, C0G or low-leakage capacitors on always-on rails.
-- Isolate debug connectors and LEDs from the sleeping circuit by jumpers.
-- Provide a series link for a µA meter.
-- High-value feedback dividers (MΩ) are noise-sensitive: tiny nodes, guard, or feed-forward capacitor.
-
-## 18. Very small boards and wearables
-
-- 0201 or 01005 only where the assembler supports it.
-- 0.6-0.8 mm thickness; watch warping.
-- Antennas suffer most: decide on the antenna first.
-- Skin contact: ESD, sweat, nickel-free finish.
-- Test pads double as pogo-pin charging or programming contacts.
-
-## 19. Pulsed lasers, LiDAR and fast pulses
-
-- Aim: tens of amps within 1-3 ns. Loop inductance <1 nH.
-- GaN FET, capacitor and laser in a loop on the top layer with return directly beneath, as in the `pcb-power` skill.
-- Many small C0G capacitors in parallel.
-- Receiver (APD + TIA) shielded, on the opposite end, with its own supply filter.
-
-## 20. High-density FPGA and processor boards
-
-- Floorplan **pins with the layout**: assign FPGA I/O after placement.
-- Respect bank voltages. Put one interface in one bank group.
-- PDN by simulation or vendor spreadsheet, with core rail remote sensing.
-- Transceiver banks face their connectors.
-- Reserve time: escape, DDR, power, then the rest. See the `pcb-high-speed` skill and the `pcb-bga` skill.
+| Environment | What changes |
+|---|---|
+| **Automotive** | 12 V rail sees reverse polarity, load dump (~35-40 V clamped, higher unclamped), cold crank (down to ~3-6 V), 24 V jump start. AEC-Q parts; soft-termination ceramics, or two in series, on the battery line. CISPR 25 is far stricter than consumer limits: extra filter stages, shield footprints, spread spectrum. Automotive Ethernet (100/1000BASE-T1): one 100 Ω pair, common-mode choke, **all** layers voided beneath the coupling parts, tight symmetry. −40 to 125 °C cycling: high-$T_g$, small or leaded packages |
+| **Harsh, wet, outdoor** | Conformal-coating keep-outs (connectors, test points, switches, sensors) on the drawing. Pollution degree 3 spacing. No DC bias between adjacent traces in humid areas (dendrites); clean flux residue. Potting stresses ceramics, detunes RF, and blocks convection. Drain holes, connectors facing down. Immersion silver corrodes in sulphurous air: use ENIG and anti-sulphur resistors |
+| **Above ~125 °C** | Polyimide or $T_g$ ≥170-180 °C laminate, higher-melting solder, X8R or C0G capacitors, larger pads (adhesion falls). Copper resistance rises 39% at 100 °C above ambient: resize traces |
+| **Vibration and shock** | More mounting points, to push the first board resonance above the excitation. Heavy parts near mounts, glued, leads formed. Large BGAs and ceramics away from maximum curvature. Latching connectors, strain-relieved cables, teardrops on all pads |
+| **Medical** (IEC 60601-1) | Patient isolation, often 8 mm at mains, leakage in µA, Y capacitance strictly limited: see the `pcb-high-voltage` skill. Defibrillator-proof inputs: high-energy resistors, gas tubes, kV spacing. Biopotential inputs: guard, driven right leg, symmetric inputs |
+| **Ultra-low power** | nA leakage matters: clean board, no mask defects, large pull-ups, C0G or low-leakage capacitors on always-on rails. Jumpers to isolate debug and LEDs; a series link for a µA meter. MΩ feedback dividers: tiny nodes, guard, or a feed-forward capacitor |
+| **Very small, wearable** | 0201/01005 only if the assembler supports them; 0.6-0.8 mm boards warp. Decide the antenna first. Skin contact: ESD, sweat, nickel-free finish. Test pads can double as pogo-pin charging or programming contacts |
+| **Space, vacuum** | No convection: conduct heat to the chassis through planes, wedge locks, straps. Low-outgassing materials (ASTM E595), no pure tin, corona at a few hundred volts in partial vacuum, radiation-tolerant parts with per-rail latch-up limiting. IPC class 3/A or ECSS |

@@ -108,11 +108,13 @@ Load a reference when the task reaches it, not before.
 
 ## Answering
 
-- **Review:** work through `references/review-checklist.md`, then the checklists
-  of the loaded sub-skills. Group findings by severity. Each names the part, net,
-  or location, the consequence, and the fix. "Improve grounding" is not a
-  finding. "USB_DP crosses the slot in L2 below J3, so its return detours 12 mm;
-  move the via row" is.
+- **Review:** gather the inputs listed under "How to review" in
+  `references/review-checklist.md`, work through that checklist, then the
+  checklists of the loaded sub-skills. Group findings as blocker, defect, or
+  improvement. Each names the part, net, or location, the consequence, and the
+  fix. "Improve grounding" is not a finding. "USB_DP crosses the slot in L2
+  below J3, so its return detours 12 mm; move the via row" is. End by saying
+  what you checked, what you could not check, and why.
 - **Design:** state the assumptions that set the numbers (stackup, current, edge
   time, voltage). Ask only for those that would change the answer.
 - **Limits:** DDR4 and faster memory, links at 8 Gbit/s and above, millimetre

@@ -46,7 +46,7 @@ Estimating from BGA escape: each signal layer escapes about two rows of balls. S
 | Top | Components, signals, power as wide traces |
 | Bottom | **Ground**, with only short jumper traces |
 
-If the bottom must carry traces, keep them short and stitch ground around them on both sides so the ground forms a **grid**. TI SZZA009 describes gridded ground as the fallback when a plane is impossible. A thinner board (0.8 mm) halves the loop height.
+A thinner board (0.8 mm) halves the loop height. How to lay out a two-layer board: `references/grounding.md`, section 12.
 
 ### Four layers
 

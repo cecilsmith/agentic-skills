@@ -31,11 +31,7 @@ loaded yet and the task goes beyond one narrow question, load it too.
 
 ## Where to look
 
-| Task | Read |
-| --- | --- |
-| Any fanout, land size, via-in-pad, microvia, or HDI question | `references/bga-and-hdi.md` |
-
-The reference ends with a checklist where one applies. Use it for reviews.
+For any fanout, land size, via-in-pad, microvia, or HDI question, read `references/bga-and-hdi.md`. It ends with a checklist for reviews.
 
 ## Load as well
 
@@ -44,5 +40,3 @@ The reference ends with a checklist where one applies. Use it for reviews.
 | The BGA has DDR or multi-gigabit links | `pcb-high-speed` |
 | The core supply draws amps at about 1 V | `pcb` |
 | Via fill or drill limits need checking | `pcb-manufacturing` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-bga`.

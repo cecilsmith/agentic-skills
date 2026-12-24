@@ -35,11 +35,7 @@ loaded yet and the task goes beyond one narrow question, load it too.
 
 ## Where to look
 
-| Task | Read |
-| --- | --- |
-| Emissions, filters, ESD, surge, immunity, shielding, myths, or debugging a failed test | `references/emc-and-esd.md` |
-
-The reference ends with a checklist where one applies. Use it for reviews.
+For emissions, filters, ESD, surge, immunity, shielding, myths, or debugging a failed test, read `references/emc-and-esd.md`. It ends with a checklist for reviews.
 
 ## Load as well
 
@@ -49,5 +45,3 @@ The reference ends with a checklist where one applies. Use it for reviews.
 | The source is a clock or fast bus | `pcb-high-speed` |
 | Mains filters or Y capacitors are involved | `pcb-high-voltage` |
 | Chassis or ground structure is undecided | `pcb` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-emc`.

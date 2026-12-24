@@ -197,16 +197,3 @@ $$
 - **Common-mode**: noise voltage between the board's ground and an attached cable drives the cable as an antenna. A few microamps of common-mode current on a cable is enough to fail an emissions test. This is the usual cause of failure.
 
 So: keep fast circuits away from connectors, keep the ground plane solid between connectors, and filter at the connector. See the `pcb-emc` skill.
-
-## 11. Cheat sheet
-
-| Quantity | Number |
-|---|---|
-| 1 oz copper | 35 µm, 0.5 mΩ/square |
-| Delay | 6 ps/mm microstrip, 7 ps/mm stripline |
-| Bandwidth | $0.35/t_r$ to $0.5/t_r$ |
-| Critical length | 25 mm per ns of rise time |
-| Via | ~1.3 nH, ~1 mΩ, ~0.5 pF |
-| Return current | 80% within $\pm3h$ |
-| Crosstalk | ≤10% at 3h, ≤4% at 5h |
-| Unit conversion | 1 mil = 0.0254 mm; 40 mil ≈ 1 mm |

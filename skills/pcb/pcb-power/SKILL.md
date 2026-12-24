@@ -43,8 +43,9 @@ loaded yet and the task goes beyond one narrow question, load it too.
 | --- | --- |
 | Buck, boost, inverting, flyback, LDO, charge pump, or multiphase layout; input filters | `references/switching-regulators.md` |
 | Half-bridge, three-phase, integrated motor driver, gate drive, GaN, SiC, parallel FETs | `references/motor-drives-and-gan.md` |
+| A built converter or bridge rings, oscillates, resets, runs hot, or kills FETs | `references/switching-regulators.md`, section 14 |
 
-References end with a checklist where one applies. Use it for reviews.
+Each reference ends with a checklist for reviews.
 
 ## Load as well
 
@@ -53,5 +54,3 @@ References end with a checklist where one applies. Use it for reviews.
 | The stage dissipates over ~1 W or carries over ~3 A | `pcb-thermal` |
 | The bus exceeds ~50 V or the supply is isolated | `pcb-high-voltage` |
 | The problem is a failed emissions test | `pcb-emc` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-power`.

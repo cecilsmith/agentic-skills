@@ -23,7 +23,7 @@ Published capabilities, as read in December 2026. They change: check before orde
 | Solder mask web | 0.10 mm | 4 mil | 4 mil | 0.075 mm |
 | Silkscreen line / height | 0.15 / 1.0 mm | 5 mil line | 0.15 / 0.8 mm | - |
 
-**Safe universal set:** 0.15 mm trace/space, 0.3 mm drill with 0.6 mm pad, 0.5 mm copper to edge, 0.1 mm mask web.
+**Safe universal set** (the one rule set the `pcb` and `kicad` skills also use): 0.15 mm trace/space, 0.3 mm drill with 0.6 mm pad (0.15 mm ring), 0.5 mm copper to routed edge or V-cut, 0.1 mm mask web, silkscreen 1.0 mm high with 0.15 mm line. Use it everywhere and tighten **only where needed**, such as inside a BGA region: tight rules lower yield.
 
 ## 2. Fabrication pitfalls
 

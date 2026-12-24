@@ -68,7 +68,7 @@ The bootstrap capacitor recharges in short, high-current pulses through: driver 
 ## 5. Current sensing
 
 - **In line** with the power stage: the shunt must not force the power loop to detour.
-- **Kelvin connection** from the inner edges of the shunt pads. Route both sense traces as a tight pair to the amplifier. ROHM measured an **18% error** on a 2 mΩ shunt when sense lines were tied to several paralleled land patterns, and 2% after cutting them back to the one pad pair. See `references/special-circuits.md` in the `pcb` skill.
+- **Kelvin connection** from the inner edges of the shunt pads. Route both sense traces as a tight pair to the amplifier, from one pad pair only. See `references/special-circuits.md` in the `pcb` skill.
 - Filter at the amplifier inputs: series resistors and ~1 nF across them.
 - Keep the pair away from SW and gate traces, with ground beneath.
 - For low-side shunts, connect the amplifier's reference where the datasheet says, normally by its own trace to the shunt's ground side.
@@ -127,6 +127,8 @@ GaN FETs switch in ~1-5 ns with almost no avalanche rating, so layout *is* the d
 7. Probe with a spring-tip ground, and lay out a small coax (MMCX) test point. A long ground lead shows ringing that is not there.
 
 Chip-scale GaN parts need exact solder-mask-defined pads and fine clearances. Follow the vendor's footprint precisely.
+
+**Pulsed laser drivers (LiDAR)** use the same layout: tens of amps within 1-3 ns, so loop inductance under 1 nH. GaN FET, capacitors and laser in one loop on the top layer with the return directly beneath; many small C0G capacitors in parallel. Put the receiver (APD + TIA) at the opposite end, shielded, with its own supply filter.
 
 ## 9. SiC and high-voltage IGBT stages
 

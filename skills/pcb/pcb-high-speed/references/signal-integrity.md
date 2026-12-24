@@ -21,7 +21,7 @@
 
 - Use **ground**, not power. TI does not recommend power-plane reference for high-speed pairs.
 - No splits, voids or via slots beneath. Stay ≥1.5W from voids (SPRAAR7J); for PCIe Gen 5, ≥4× the reference height.
-- Stay ≥90 mil (2.3 mm) from the plane edge (SPRAAR7J), or ≥5× height at least.
+- Stay ≥5× the height from the plane edge; for multi-gigabit pairs SPRAAR7J asks ≥90 mil (2.3 mm).
 - If crossing a split is truly unavoidable, place stitching capacitors (≤1 µF, often 10-100 nF) right at the crossing, one each side of the pair. This is damage limitation, not a solution.
 
 ## 3. Routing a differential pair

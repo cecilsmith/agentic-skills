@@ -48,20 +48,22 @@ High-CTI laminate (≥600) reduces required creepage. It must be specified when 
 
 Minimum spacing in mm by peak voltage between conductors. *Transcribed from a third-party source (pcb-toolkit), not checked against the published IPC table.*
 
-| Volts | B1 internal | B2 external bare, <3050 m | B4 external, solder mask |
-|---|---|---|---|
-| 0-15 | 0.05 | 0.10 | 0.075 |
-| 16-30 | 0.05 | 0.10 | 0.075 |
-| 31-50 | 0.10 | 0.64 | 0.30 |
-| 51-100 | 0.10 | 0.64 | 0.30 |
-| 101-150 | 0.20 | 0.64 | 0.80 |
-| 151-170 | 0.20 | 1.25 | 0.80 |
-| 171-250 | 0.20 | 1.25 | 0.80 |
-| 251-300 | 0.20 | 1.25 | 0.80 |
-| 301-500 | 0.25 | 2.50 | 1.60 |
-| >500, add per volt | 0.0025 | 0.005 | 0.00305 |
+| Volts | B1 internal | B2 external bare, <3050 m |
+|---|---|---|
+| 0-15 | 0.05 | 0.10 |
+| 16-30 | 0.05 | 0.10 |
+| 31-50 | 0.10 | 0.64 |
+| 51-100 | 0.10 | 0.64 |
+| 101-150 | 0.20 | 0.64 |
+| 151-170 | 0.20 | 1.25 |
+| 171-250 | 0.20 | 1.25 |
+| 251-300 | 0.20 | 1.25 |
+| 301-500 | 0.25 | 2.50 |
+| >500, add per volt | 0.0025 | 0.005 |
 
-For component leads and terminations, use the standard's own A6 and A7 columns.
+The source's B4 column (external, with solder mask or other permanent coating) disagreed with another reproduction of the table at several rows, so it is left out. Take B4 from the standard itself.
+
+For component leads and terminations, use the standard's own A6 and A7 columns as well.
 
 **Example.** 600 V on inner layers: $0.25 + 100\times0.0025 = 0.50$ mm. On bare outer copper: $2.5 + 100\times0.005 = 3.0$ mm.
 

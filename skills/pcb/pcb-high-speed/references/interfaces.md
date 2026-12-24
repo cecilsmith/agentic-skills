@@ -6,7 +6,7 @@
 
 > **Where the numbers come from**
 >
-> Mainly TI SPRAAR7J, SNLA387, SNLA426, SLLA270 and the Toradex Layout Design Guide. These are *vendor recommendations* and are often stricter than the standard. When two disagree I give both.
+> Mainly TI SPRAAR7J, SNLA387, SNLA426, SLLA270 and the Toradex Layout Design Guide. These are *vendor recommendations* and are often stricter than the standard. Where two disagree, both are given.
 
 ## 1. Master table
 

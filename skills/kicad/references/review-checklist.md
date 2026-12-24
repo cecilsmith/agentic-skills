@@ -75,24 +75,22 @@ DRC coverage at all, because nobody reads the 41st.
 
 ## 4. Layout — electrical
 
-- **Return paths.** Every high-speed signal has a continuous reference plane
-  beneath it. A split plane under a fast trace is a blocker, not a nitpick.
-- **Trace width vs current.** Sized with derating for the copper weight and
-  acceptable rise (IPC-2152, not the older 2221 curves, if you have the data).
-  Check the whole path, including the via count.
-- **Impedance-controlled nets** identified, netclass configured, geometry matching
-  the fab's stackup calculator — USB, Ethernet, HDMI, DDR, RF.
-- **Differential pairs** routed together, length-matched within tolerance, with
-  symmetrical vias and no stubs.
-- **Crystal and switching-regulator loops** kept small; the switch-node copper
-  minimised; input capacitor's loop area to the IC as tight as it can be.
-- **Sensitive analog** separated from digital and from the switcher; ADC
-  references and dividers kept away from noisy copper.
-- **Thermals.** Copper area and vias under power devices; thermal reliefs on
-  through-hole pads that need hand-soldering, and *not* on pads that need to sink
-  heat.
-- **Zone stitching.** Ground vias along the edges and around high-speed returns;
-  no large isolated copper islands, which act as antennas.
+Layout quality is the `pcb` skill's job. Load it and work through its
+`references/review-checklist.md` (gates B and C), plus the checklists of the
+`pcb-*` sub-skills that match the board's blocks. Report those findings here,
+with the same severities.
+
+For trace width against current, `pcb-thermal` prefers IPC-2152 data and keeps
+IPC-2221 as a conservative fallback.
+
+What stays KiCad-specific:
+
+- **Netclasses** in `.kicad_pro` carry the widths, clearances, and diff-pair
+  geometry the `pcb` review calls for, so DRC enforces them.
+- **Zones refilled** before judging any plane gap or stitching; a stale fill hides
+  cuts.
+- **Net ties** used for Kelvin and star connections, so DRC does not merge them
+  into the power net.
 
 ## 5. Manufacturing readiness
 

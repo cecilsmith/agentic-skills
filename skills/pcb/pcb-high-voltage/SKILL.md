@@ -35,11 +35,7 @@ loaded yet and the task goes beyond one narrow question, load it too.
 
 ## Where to look
 
-| Task | Read |
-| --- | --- |
-| Any spacing, isolation, slot, or mains input question | `references/spacing-and-isolation.md` |
-
-The reference ends with a checklist where one applies. Use it for reviews.
+For any spacing, isolation, slot, or mains input question, read `references/spacing-and-isolation.md`. It ends with a checklist for reviews.
 
 ## Load as well
 
@@ -48,5 +44,3 @@ The reference ends with a checklist where one applies. Use it for reviews.
 | The circuit is an isolated or off-line converter | `pcb-power` |
 | Conducted emissions or surge matter | `pcb-emc` |
 | Laminate CTI or finished-board order notes are needed | `pcb-manufacturing` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-high-voltage`.

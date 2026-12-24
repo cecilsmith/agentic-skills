@@ -93,19 +93,7 @@ Checks while placing:
 
 ## 5. Design rules
 
-Suggested starting rules for an inexpensive four-layer board. Always check your fabricator's current capability page.
-
-| Rule | Comfortable default | Typical low-cost limit |
-|---|---|---|
-| Trace / space | 0.15 / 0.15 mm (6 mil) | 0.09-0.10 mm |
-| Signal trace | 0.15-0.25 mm | - |
-| Via (hole / pad) | 0.3 / 0.6 mm | 0.2 / 0.4 mm |
-| Copper to board edge | 0.5 mm | 0.2-0.25 mm |
-| Copper to V-cut | 0.5 mm or more | 0.4-0.45 mm |
-| Solder mask web | 0.1 mm | 0.075-0.1 mm |
-| Silkscreen text | 1.0 mm high, 0.15 mm line | 0.8 mm / 0.13 mm |
-
-Use generous rules everywhere and tighten them **only where needed** (for example inside a BGA region). Tight rules lower yield.
+Start from the safe set: 0.15 mm trace/space, 0.3/0.6 mm vias, 0.5 mm copper to edge, 0.1 mm mask web. Tighten **only where needed**, such as inside a BGA region: tight rules lower yield. Per-fabricator limits are in the `pcb-manufacturing` skill.
 
 Net classes worth creating: `Default`, `Power`, `HighCurrent`, `50R`, `USB_90R`, `ETH_100R`, `Analog`, `HV`. Each carries width, clearance, via type, and allowed layers.
 
@@ -144,14 +132,14 @@ Net classes worth creating: `Default`, `Power`, `HighCurrent`, `50R`, `USB_90R`,
 | Purpose | Suggested via (hole/pad) | Notes |
 |---|---|---|
 | Signal | 0.3/0.6 or 0.2/0.45 mm | One or two per fast net |
-| Power | 0.3/0.6 mm, several in parallel | Plan on ≤0.5-1 A each |
+| Power | 0.3/0.6 mm, several in parallel | Plan 0.5 A each |
 | Thermal | 0.3 mm hole, ~1.0-1.2 mm pitch | See the `pcb-thermal` skill |
 | Ground stitching | 0.3/0.6 mm | At layer changes, along edges, around RF |
 
 - A via in a surface-mount pad steals solder unless it is **filled and capped**. Thermal pads with small holes are the common exception.
 - Keep vias at least ~0.3 mm from pads with solder mask between, or the solder wicks away.
 - Give **each** decoupling capacitor and ground pin its own via. Shared vias share noise.
-- Via current ratings vary between sources: AN-1149 uses 0.2 A per via for switching paths, Toradex and another TI note use 1 A, and SLVA959B gives 0.55 A (8 mil) to 0.84 A (12 mil) for 10 °C rise. **Designing for 0.5 A per 0.3 mm via is a safe middle.**
+- **Plan 0.5 A per 0.3 mm via.** Sources range from 0.2 A to 1 A; `references/sources.md` lists them.
 
 ## 9. Copper pours
 

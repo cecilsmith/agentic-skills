@@ -30,7 +30,7 @@
     "./skills/pcb/pcb-flex",
     "./skills/pcb/pcb-bga",
     "./skills/pcb/pcb-manufacturing",
-    "./skills/unslop",
-    "./skills/typesafe-ai"
+    "./skills/technical-writing",
+    "./skills/unslop"
   ]
 }

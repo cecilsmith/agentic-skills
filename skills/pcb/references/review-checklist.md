@@ -64,7 +64,7 @@ If you have ten minutes, check these:
 - [ ] Each fast net followed with its reference plane visible
 - [ ] No splits, slots, or merged anti-pads beneath fast nets
 - [ ] Ground via beside every reference change
-- [ ] Traces ≥3h (ideally 5h) from plane edges
+- [ ] Fast traces ≥5h from plane edges (≥2.3 mm for multi-gigabit pairs)
 
 **Signals**
 - [ ] Controlled nets on the right layers with the right width
@@ -122,9 +122,25 @@ Each reference below ends with its own checklist.
 
 ## How to review
 
+**Gather inputs first.** Ask for what is missing, and say what each gap prevents you from checking:
+
+| Input | Needed for |
+|---|---|
+| Stackup (layer order, dielectric heights, copper weights) | Impedance, return paths, plane coupling |
+| Schematic or netlist | Which nets are fast, high-current, sensitive, or high-voltage |
+| Each copper layer separately: source files, Gerbers, or per-layer images | Return paths, gaps under traces, loop areas |
+| Datasheets and evaluation-board layouts of regulators, radios, processors | Part-specific rules, which win over this skill |
+| Currents, voltages, edge rates, interfaces, standards to meet | Widths, spacing, which sub-skills apply |
+
+For KiCad files, use the `kicad` skill to read the board and run DRC. From screenshots alone you can judge placement and routing shape, but not exact clearances, impedance, or hidden layers: say so.
+
+**Then review:**
+
 1. **One theme per pass**: ground, then power, then each fast bus, then mechanics. Do not look for everything at once.
-2. **Hide everything else.** View one layer with its reference plane.
-3. **Highlight nets one by one**, starting with those that could destroy the board.
-4. Begin a day after finishing, or give it to someone who did not draw it.
-5. Write down findings as *location, problem, consequence, fix*.
-6. After bring-up, add each new mistake to this list.
+2. **Look at one layer with its reference plane** beneath it.
+3. **Follow nets one by one**, starting with those that could destroy the board.
+4. Write each finding as *location, problem, consequence, fix*, with a severity:
+   - **Blocker**: the board will not work, is unsafe, or cannot be built.
+   - **Defect**: it works poorly, or will need rework or a respin to fix properly.
+   - **Improvement**: better margin, cost, or yield.
+5. **State the coverage**: which checks you ran, which you could not run and why, and what you did not look at. A review that implies more coverage than it had is worse than a short one.

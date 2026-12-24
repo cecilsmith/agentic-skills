@@ -35,11 +35,7 @@ loaded yet and the task goes beyond one narrow question, load it too.
 
 ## Where to look
 
-| Task | Read |
-| --- | --- |
-| Any flex, rigid-flex, stiffener, ZIF, or bend question | `references/flex-and-rigid-flex.md` |
-
-The reference ends with a checklist where one applies. Use it for reviews.
+For any flex, rigid-flex, stiffener, ZIF, or bend question, read `references/flex-and-rigid-flex.md`. It ends with a checklist for reviews.
 
 ## Load as well
 
@@ -47,5 +43,3 @@ The reference ends with a checklist where one applies. Use it for reviews.
 | --- | --- |
 | The flex carries USB, MIPI, or another fast pair | `pcb-high-speed` |
 | An antenna is on or near the flex | `pcb-rf` |
-
-Skill names may carry a prefix, such as `agentic-skills:pcb-flex`.
